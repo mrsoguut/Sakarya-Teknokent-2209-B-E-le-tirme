@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakarya Teknokent × SAÜ | TÜBİTAK 2209-B Eşleştirme Platformu</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Üst Başlık */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid var(--primary);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 { font-size: 18.5px; font-weight: 700; }
+    .brand p { font-size: 12px; color: #94a3b8; }
+
+    .account-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .active-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+    .role-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+    .role-admin { background: #38bdf8; color: #0f172a; }
+    .role-academic { background: #34d399; color: #064e3b; }
+    .role-company { background: #fbbf24; color: #78350f; }
+
+    .btn-switch-role {
+      background: #fff;
+      color: var(--navy);
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-switch-role:hover { background: #e0f2fe; transform: translateY(-1px); }
+
+    .role-context-banner {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 28px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Sekme Çubuğu */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .tab-btn.tab-highlight { color: var(--emerald); margin-left: auto; }
+    .tab-btn.tab-highlight.active { color: var(--emerald); border-bottom-color: var(--emerald); }
+
+    main { max-width: 1360px; margin: 22px auto; padding: 0 24px 56px; }
+
+    /* Izgara Düzenleri */
+    .split-layout { display: grid; grid-template-columns: 430px 1fr; gap: 22px; align-items: start; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+
+    @media (max-width: 1020px) {
+      .split-layout, .two-col { grid-template-columns: 1fr; }
+      .tab-btn.tab-highlight { margin-left: 0; }
+    }
+
+    /* Kartlar ve KPI */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: var(--navy); margin: 3px 0; }
+    .kpi-foot { font-size: 12px; color: var(--muted); }
+
+    /* Rozet & Etiketler */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+    .pill-navy { background: var(--navy); color: #fff; }
+
+    /* Taahhüt Edilen Firma Destekleri Kutusu */
+    .support-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .support-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #065f46;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .support-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .support-chip {
+      background: #fff;
+      border: 1px solid #6ee7b7;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Kriter Etiketleri */
+    .criteria-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .tag-item {
+      font-size: 11px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    /* Akademisyen Not Kutusu */
+    .acad-notes-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .acad-note-item {
+      background: #fff;
+      border-left: 3px solid var(--purple);
+      padding: 6px 10px;
+      border-radius: 5px;
+      margin-top: 6px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Süreç Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (max-width: 680px) { .stepper { grid-template-columns: 1fr 1fr; } }
+    .step-node {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .step-node strong { display: block; font-size: 12px; color: var(--navy); margin-bottom: 2px; }
+    .step-node.done { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    .step-node.done strong { color: #065f46; }
+    .step-node.active { border: 1.5px solid var(--amber); background: #fffbeb; color: #92400e; }
+    .step-node.active strong { color: #92400e; }
+    .step-node.rejected { border: 1.5px solid var(--rose); background: var(--rose-soft); color: var(--rose); }
+    .step-node.rejected strong { color: var(--rose); }
+
+    /* Araç Çubuğu & Filtreler */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filter-bar { display: flex; gap: 7px; flex-wrap: wrap; }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .filter-chip:hover { border-color: var(--primary); }
+    .filter-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .search-input, .form-input, .form-select, .form-textarea {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      font-family: inherit;
+    }
+    .search-input { min-width: 240px; width: auto; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Form Düzeni */
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    @media (max-width: 560px) { .checkbox-grid { grid-template-columns: 1fr; } }
+    .checkbox-inline {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .checkbox-inline input { margin-top: 3px; }
+
+    /* Butonlar */
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: #6d28d9; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover { background: #be123c; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-outline-rose { background: #fff; color: var(--rose); border: 1px solid #fecdd3; }
+    .btn-outline-rose:hover { background: var(--rose-soft); border-color: var(--rose); }
+
+    /* Dizin ve Konu Kartları */
+    .entity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .entity-card.founder { border-top: 4px solid var(--amber); }
+    .entity-card.participant { border-top: 4px solid var(--primary); }
+    .entity-card.academic-card { border-top: 4px solid var(--emerald); }
+
+    .topic-select-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      background: var(--surface-alt);
+      transition: all 0.15s;
+    }
+    .topic-select-card:hover { border-color: var(--primary); background: #fff; }
+    .topic-select-card.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.12);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .roster-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    /* Başvuru İnceleme Kartı */
+    .app-review-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+    .app-review-card.pending { border-left: 5px solid var(--amber); }
+    .app-review-card.approved { border-left: 5px solid var(--primary); }
+    .app-review-card.matched { border: 2px solid var(--emerald); background: #f0fdf4; }
+    .app-review-card.rejected { border-left: 5px solid var(--rose); opacity: 0.85; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      max-width: 680px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .role-login-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; }
+    .role-login-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface-alt);
+    }
+    .role-login-card.active-role-card { border-color: var(--primary); background: #f0f9ff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">TÜBİTAK 2209-B</div>
+    <div>
+      <h1>Sanayi Odaklı Bitirme Projeleri Eşleştirme Platformu</h1>
+      <p>Sakarya Teknokent Firmaları × SAÜ Akademisyen & Öğrenci Ekipleri (Çoklu Grup Başvurusu & Teknokent Ön Onayı)</p>
+    </div>
+  </div>
+
+  <div class="account-bar">
+    <div class="active-user-pill" id="activeUserDisplay"></div>
+    <button class="btn-switch-role" onclick="openAuthModal()">Üyelik Girişi / Rol Değiştir</button>
+  </div>
+</header>
+
+<div class="role-context-banner" id="roleContextBanner"></div>
+
+<nav class="nav-bar" id="dynamicNavBar"></nav>
+
+<main id="dynamicMain"></main>
+
+<!-- BAŞVURU MODALI (AKADEMİSYEN + ÖĞRENCİ GRUBU) -->
+<div class="modal-backdrop" id="applyModal" onclick="if(event.target.id==='applyModal') closeApplyModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="card-title">
+      <span>2209-B Proje Konusuna Grup Başvurusu</span>
+      <button onclick="closeApplyModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <div id="applyModalBody"></div>
+  </div>
+</div>
+
+<!-- ÜYELİK GİRİŞİ & ROL SEÇİMİ MODALI -->
+<div class="modal-backdrop" id="authModal" onclick="if(event.target.id==='authModal') closeAuthModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="card-title">
+      <span>Üyelik Girişi & Rol Seçimi</span>
+      <button onclick="closeAuthModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <p class="card-sub">Sistemi Teknokent Yöneticisi (Ön Onay Makamı), Akademisyen & Öğrenci Ekibi veya Teknokent Firması gözünden inceleyin.</p>
+    <div class="role-login-grid" id="authModalBody"></div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'sau_teknokent_2209b_v2';
+
+  const SUPPORT_OPTIONS = [
+    'Laboratuvar Kullanımı',
+    'Ekipman & Test Cihazı Desteği',
+    'Sanayi Danışmanı Mentörlüğü',
+    'Saha & Veri Seti Erişimi',
+    'Prototip & Sarf Malzeme Desteği',
+    'Yazılım Lisansı & Bulut Sunucu',
+    'Aday Mühendislik / Staj Önceliği'
+  ];
+
+  const DEFAULT_COMPANIES = [
+    {
+      id: 'comp-1',
+      name: 'YapıTek Mühendislik Ar-Ge Ltd.',
+      tier: 'founder',
+      tierLabel: 'Kurucu Ortak Firma',
+      sector: 'Yapı Teknolojileri, BIM & Deprem Mühendisliği',
+      location: 'Sakarya Teknokent B Blok',
+      industrialAdvisor: 'Yük. İnş. Müh. Serkan Yılmaz (Ar-Ge Direktörü)'
+    },
+    {
+      id: 'comp-2',
+      name: 'Kuzey Marmara Akıllı Yapılar A.Ş.',
+      tier: 'founder',
+      tierLabel: 'Kurucu Ortak Firma',
+      sector: 'Yapı Sağlığı İzleme & Yapay Zeka',
+      location: 'Sakarya Teknokent Ar-Ge 2',
+      industrialAdvisor: 'Dr. Burak Aydın (Baş Araştırmacı)'
+    },
+    {
+      id: 'comp-3',
+      name: 'BilişimX Yazılım ve Bulut A.Ş.',
+      tier: 'founder',
+      tierLabel: 'Kurucu Ortak Firma',
+      sector: 'Kurumsal SaaS, Büyük Veri & Siber Güvenlik',
+      location: 'Sakarya Teknokent A Blok',
+      industrialAdvisor: 'Mehmet Caner Öztürk (CTO)'
+    },
+    {
+      id: 'comp-4',
+      name: 'WiMap Konum & IoT Sistemleri',
+      tier: 'participant',
+      tierLabel: 'Teknokent Ar-Ge Firması',
+      sector: 'İç Mekan Konumlandırma & Sensör Ağları',
+      location: 'Sakarya Teknokent Kuluçka',
+      industrialAdvisor: 'Emre Kılıç (Donanım & IoT Lideri)'
+    }
+  ];
+
+  const DEFAULT_ACADEMICS = [
+    {
+      id: 'acad-1',
+      name: 'Doç. Dr. Hakan Aydın',
+      initials: 'HA',
+      department: 'İnşaat Mühendisliği Bölümü',
+      faculty: 'SAÜ Mühendislik Fakültesi',
+      expertise: 'Yapı Mekaniği, BIM Otomasyonu ve Deprem Performans Analizi',
+      email: 'haydin@sakarya.edu.tr',
+      students: [
+        { id: 'st-101', name: 'Ahmet Kaan Yılmaz', dept: 'İnşaat Müh. • 4. Sınıf', gpa: 3.42, skills: ['AutoCAD', 'SAP2000', 'Python', 'BIM'] },
+        { id: 'st-102', name: 'Burak Mert Özdemir', dept: 'İnşaat Müh. • 4. Sınıf', gpa: 3.15, skills: ['AutoCAD', 'Statik Metraj', 'Teknik İngilizce'] },
+        { id: 'st-103', name: 'Dilara Çetin', dept: 'İnşaat Müh. • 3. Sınıf', gpa: 3.58, skills: ['Revit / BIM', 'Veri Analizi', 'AutoCAD'] },
+        { id: 'st-104', name: 'Oğuzhan Yıldırım', dept: 'İnşaat Müh. • 4. Sınıf', gpa: 3.05, skills: ['SAP2000', 'ETABS', 'AutoCAD'] }
+      ],
+      workspaceNotes: [
+        { id: 'wn-1', text: 'Grup A (Ahmet, Burak, Dilara) YapıTek donatı detaylandırma konusu için ön literatür taramasını tamamladı.', createdAt: '01.12.2026 17:15' }
+      ]
+    },
+    {
+      id: 'acad-2',
+      name: 'Dr. Öğr. Üyesi Selin Karahan',
+      initials: 'SK',
+      department: 'Bilgisayar Mühendisliği Bölümü',
+      faculty: 'SAÜ Bilgisayar ve Bilişim Bilimleri Fak.',
+      expertise: 'Bilgisayarlı Görü, Derin Öğrenme ve Endüstriyel Görüntü İşleme',
+      email: 'skarahan@sakarya.edu.tr',
+      students: [
+        { id: 'st-201', name: 'Elif Naz Arslan', dept: 'Bilgisayar Müh. • 4. Sınıf', gpa: 3.74, skills: ['Python', 'OpenCV', 'PyTorch', 'REST API'] },
+        { id: 'st-202', name: 'Zeynep Sude Demir', dept: 'Bilgisayar Müh. • 4. Sınıf', gpa: 3.38, skills: ['Python', 'SQL', 'FastAPI', 'Docker'] },
+        { id: 'st-203', name: 'Mert Canpolat', dept: 'Yazılım Müh. • 3. Sınıf', gpa: 3.10, skills: ['React', 'Python', 'Veri Etiketleme'] }
+      ],
+      workspaceNotes: [
+        { id: 'wn-2', text: 'İHA görüntü işleme ve CAD pafta ayrıştırma projeleri için GPU sunucu erişimi talebi firmalara sorulacak.', createdAt: '02.12.2026 10:05' }
+      ]
+    },
+    {
+      id: 'acad-3',
+      name: 'Prof. Dr. Murat Özkan',
+      initials: 'MÖ',
+      department: 'Elektrik-Elektronik Mühendisliği',
+      faculty: 'SAÜ Mühendislik Fakültesi',
+      expertise: 'Kablosuz Sensör Ağları, Gömülü Sistemler ve RF Konumlandırma',
+      email: 'mozkan@sakarya.edu.tr',
+      students: [
+        { id: 'st-301', name: 'Kerem Taşdemir', dept: 'Elektrik-Elektronik Müh. • 4. Sınıf', gpa: 3.29, skills: ['IoT', 'ESP32 / STM32', 'C++', 'Python'] },
+        { id: 'st-302', name: 'Sinem Yıldız', dept: 'Elektrik-Elektronik Müh. • 4. Sınıf', gpa: 3.45, skills: ['Sinyal İşleme', 'MATLAB', 'PCB Tasarımı'] }
+      ],
+      workspaceNotes: []
+    }
+  ];
+
+  const DEFAULT_TOPICS = [
+    {
+      id: 'top-1',
+      companyId: 'comp-1',
+      title: 'Betonarme Yapılarda Mevzuat Uyumlu Otomatik Donatı Detaylandırma ve Metraj Yazılımı',
+      category: 'Yapı Teknolojileri & Mühendislik Yazılımı',
+      summary: 'TBDY-2018 ve TS-500 kurallarına göre 2B/3B paftalardan otomatik metraj çıkaran ve hata kontrolü yapan bitirme projesi.',
+      criteria: {
+        departments: ['İnşaat Mühendisliği', 'Bilgisayar Mühendisliği'],
+        minGpa: 2.80,
+        teamSize: '2–3 Öğrenci',
+        requiredSkills: ['AutoCAD', 'SAP2000', 'Python']
+      },
+      supports: [
+        'Laboratuvar Kullanımı',
+        'Sanayi Danışmanı Mentörlüğü',
+        'Yazılım Lisansı & Bulut Sunucu',
+        'Saha & Veri Seti Erişimi'
+      ],
+      isClosed: false
+    },
+    {
+      id: 'top-2',
+      companyId: 'comp-2',
+      title: 'İHA (Dron) Görüntüleri Üzerinden Köprü ve Viyadüklerde Kılcal Çatlak Tespiti',
+      category: 'Yapay Zeka & Yapı Sağlığı İzleme',
+      summary: 'Sahadan toplanan yüksek çözünürlüklü beton yüzey görüntülerinde derin öğrenme tabanlı hasar segmentasyonu ve raporlama modülü.',
+      criteria: {
+        departments: ['Bilgisayar Mühendisliği', 'Yazılım Mühendisliği', 'İnşaat Mühendisliği'],
+        minGpa: 3.00,
+        teamSize: '2–3 Öğrenci',
+        requiredSkills: ['Python', 'OpenCV', 'PyTorch']
+      },
+      supports: [
+        'Ekipman & Test Cihazı Desteği',
+        'Saha & Veri Seti Erişimi',
+        'Yazılım Lisansı & Bulut Sunucu',
+        'Sanayi Danışmanı Mentörlüğü'
+      ],
+      isClosed: false
+    },
+    {
+      id: 'top-3',
+      companyId: 'comp-4',
+      title: 'Sanayi Tesisleri İçin Düşük Güç Tüketimli UWB & BLE Hibrit İç Mekan Konum Takip Sistemi',
+      category: 'IoT, Gömülü Sistemler & Haberleşme',
+      summary: 'Kapalı üretim sahalarında personel ve ekipman konumunu santimetre hassasiyetinde izleyen donanım-yazılım prototipi.',
+      criteria: {
+        departments: ['Elektrik-Elektronik Mühendisliği', 'Bilgisayar Mühendisliği'],
+        minGpa: 2.75,
+        teamSize: '2–3 Öğrenci',
+        requiredSkills: ['IoT', 'ESP32 / STM32', 'Python']
+      },
+      supports: [
+        'Laboratuvar Kullanımı',
+        'Ekipman & Test Cihazı Desteği',
+        'Prototip & Sarf Malzeme Desteği',
+        'Sanayi Danışmanı Mentörlüğü'
+      ],
+      isClosed: false
+    },
+    {
+      id: 'top-4',
+      companyId: 'comp-3',
+      title: 'KOBİ Ar-Ge Merkezleri İçin Doğal Dil İşleme Destekli Doküman ve Patent Ön Araştırma Asistanı',
+      category: 'Yapay Zeka & Kurumsal SaaS',
+      summary: 'Teknik şartnameler ve patent özetleri üzerinde anlamsal arama ve benzerlik analizi yapan web tabanlı bitirme projesi.',
+      criteria: {
+        departments: ['Bilgisayar Mühendisliği', 'Yazılım Mühendisliği', 'Endüstri Mühendisliği'],
+        minGpa: 2.85,
+        teamSize: '2–4 Öğrenci',
+        requiredSkills: ['Python', 'REST API', 'SQL']
+      },
+      supports: [
+        'Yazılım Lisansı & Bulut Sunucu',
+        'Sanayi Danışmanı Mentörlüğü',
+        'Aday Mühendislik / Staj Önceliği'
+      ],
+      isClosed: false
+    }
+  ];
+
+  const DEFAULT_APPLICATIONS = [
+    {
+      id: 'app-1',
+      topicId: 'top-1',
+      academicId: 'acad-1',
+      groupName: 'Yapı & BIM Otomasyon Grubu (Grup A)',
+      selectedStudentIds: ['st-101', 'st-102', 'st-103'],
+      teamSnapshot: [
+        { id: 'st-101', name: 'Ahmet Kaan Yılmaz', dept: 'İnşaat Müh. • 4. Sınıf', gpa: 3.42, skills: ['AutoCAD', 'SAP2000', 'Python', 'BIM'] },
+        { id: 'st-102', name: 'Burak Mert Özdemir', dept: 'İnşaat Müh. • 4. Sınıf', gpa: 3.15, skills: ['AutoCAD', 'Statik Metraj', 'Teknik İngilizce'] },
+        { id: 'st-103', name: 'Dilara Çetin', dept: 'İnşaat Müh. • 3. Sınıf', gpa: 3.58, skills: ['Revit / BIM', 'Veri Analizi', 'AutoCAD'] }
+      ],
+      projectProposalNote: 'TBDY-2018 yönetmelik kontrollerini Python tabanlı kural motoruyla otomatikleştirip AutoCAD DWG çıktılarıyla entegre etmeyi hedefliyoruz.',
+      academicNotes: [
+        { id: 'an-101', text: 'Ekibimiz haftada 2 gün firmanın Teknokent ofisindeki laboratuvar ve CAD iş istasyonlarında çalışmaya hazırdır.', createdAt: '02.12.2026 11:22' }
+      ],
+      submittedAt: '02.12.2026 11:20',
+      status: 'pending_admin', // 'pending_admin' | 'approved_for_company' | 'rejected_by_admin' | 'matched_by_company'
+      adminNote: '',
+      adminReviewedAt: '',
+      companyNote: ''
+    },
+    {
+      id: 'app-3',
+      topicId: 'top-1',
+      academicId: 'acad-2',
+      groupName: 'Yazılım & CAD Veri Ayrıştırma Grubu',
+      selectedStudentIds: ['st-202', 'st-203'],
+      teamSnapshot: [
+        { id: 'st-202', name: 'Zeynep Sude Demir', dept: 'Bilgisayar Müh. • 4. Sınıf', gpa: 3.38, skills: ['Python', 'SQL', 'FastAPI', 'Docker'] },
+        { id: 'st-203', name: 'Mert Canpolat', dept: 'Yazılım Müh. • 3. Sınıf', gpa: 3.10, skills: ['React', 'Python', 'Veri Etiketleme'] }
+      ],
+      projectProposalNote: 'DXF/DWG katman verilerini Python ezdxf kütüphanesiyle ayrıştırıp web tabanlı metraj doğrulama arayüzü geliştireceğiz.',
+      academicNotes: [
+        { id: 'an-102', text: 'İnşaat mühendisliği kural tabloları firmanın sanayi danışmanı ile birlikte doğrulanacaktır.', createdAt: '01.12.2026 16:10' }
+      ],
+      submittedAt: '01.12.2026 16:05',
+      status: 'approved_for_company',
+      adminNote: 'Aynı konuya ikinci başvuru grubu olarak yazılım odaklı yaklaşımı uygun bulundu; firmaya iletildi.',
+      adminReviewedAt: '02.12.2026 09:45',
+      companyNote: ''
+    },
+    {
+      id: 'app-2',
+      topicId: 'top-2',
+      academicId: 'acad-2',
+      groupName: 'Bilgisayarlı Görü & İHA Hasar Tespit Grubu',
+      selectedStudentIds: ['st-201', 'st-202'],
+      teamSnapshot: [
+        { id: 'st-201', name: 'Elif Naz Arslan', dept: 'Bilgisayar Müh. • 4. Sınıf', gpa: 3.74, skills: ['Python', 'OpenCV', 'PyTorch', 'REST API'] },
+        { id: 'st-202', name: 'Zeynep Sude Demir', dept: 'Bilgisayar Müh. • 4. Sınıf', gpa: 3.38, skills: ['Python', 'SQL', 'FastAPI', 'Docker'] }
+      ],
+      projectProposalNote: 'YOLOv8-Seg ve U-Net mimarilerini karşılaştırarak 0.2 mm üzeri kılcal çatlakları milimetrik ölçekte haritalayan bir arayüz geliştireceğiz.',
+      academicNotes: [],
+      submittedAt: '01.12.2026 15:45',
+      status: 'approved_for_company',
+      adminNote: '2209-B başvuru kriterleri, ekip AGNO ortalaması (3.56) ve akademik danışman uzmanlığı uygun bulunarak firmaya iletildi.',
+      adminReviewedAt: '02.12.2026 09:30',
+      companyNote: ''
+    }
+  ];
+
+  // DURUM DEĞİŞKENLERİ
+  let companies = [];
+  let academics = [];
+  let topics = [];
+  let applications = [];
+  let auth = { role: 'admin', userId: null };
+
+  let activeTab = 'admin-approvals';
+  let adminAppFilter = 'pending_admin';
+  let compSelectedTopicId = null;
+  let acadCategoryFilter = 'all';
+  let searchQuery = '';
+  let modalTopicId = null;
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.companies) && Array.isArray(saved.academics) && Array.isArray(saved.topics)) {
+        companies = saved.companies;
+        academics = saved.academics;
+        topics = saved.topics;
+        applications = Array.isArray(saved.applications) ? saved.applications : [];
+        auth = saved.auth || { role: 'admin', userId: null };
+        return;
+      }
+    } catch (e) {}
+    companies = JSON.parse(JSON.stringify(DEFAULT_COMPANIES));
+    academics = JSON.parse(JSON.stringify(DEFAULT_ACADEMICS));
+    topics = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
+    applications = JSON.parse(JSON.stringify(DEFAULT_APPLICATIONS));
+    auth = { role: 'admin', userId: null };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        companies,
+        academics,
+        topics,
+        applications,
+        auth
+      }));
+    } catch (e) {}
+  }
+
+  function resetAllData() {
+    localStorage.removeItem(STORAGE_KEY);
+    loadState();
+    auth = { role: 'admin', userId: null };
+    activeTab = 'admin-approvals';
+    adminAppFilter = 'pending_admin';
+    renderApp();
+  }
+
+  loadState();
+
+  // YARDIMCI FONKSİYONLAR
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatNowTr() {
+    const d = new Date();
+    return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function getCompany(id) { return companies.find(c => c.id === id) || companies[0]; }
+  function getAcademic(id) { return academics.find(a => a.id === id) || academics[0]; }
+  function getTopic(id) { return topics.find(t => t.id === id) || topics[0]; }
+
+  function getApplicationTeam(app) {
+    if (Array.isArray(app.teamSnapshot) && app.teamSnapshot.length > 0) {
+      return app.teamSnapshot;
+    }
+    const acad = getAcademic(app.academicId);
+    return acad.students.filter(s => (app.selectedStudentIds || []).includes(s.id));
+  }
+
+  function getAppStatusInfo(status) {
+    if (status === 'pending_admin') return { text: 'Teknokent Ön Onayı Bekliyor', cls: 'pill-amber' };
+    if (status === 'approved_for_company') return { text: 'Teknokent Onayladı • Firmaya İletildi', cls: 'pill-blue' };
+    if (status === 'matched_by_company') return { text: '✓ Firma ile Eşleşti (2209-B Süreci)', cls: 'pill-green' };
+    if (status === 'rejected_by_admin') return { text: 'Teknokent Revizyon / Red', cls: 'pill-rose' };
+    return { text: status, cls: 'pill-navy' };
+  }
+
+  // EKİP & KRİTER UYUM HESAPLAMASI
+  function evaluateTeamFit(teamList, topic) {
+    if (!teamList || teamList.length === 0) {
+      return { score: 0, avgGpa: 0, deptMatch: false, gpaMatch: false, matchedSkills: [], missingSkills: topic.criteria.requiredSkills || [] };
+    }
+
+    const avgGpa = Number((teamList.reduce((acc, s) => acc + s.gpa, 0) / teamList.length).toFixed(2));
+    const gpaMatch = avgGpa >= topic.criteria.minGpa;
+
+    const deptMatch = teamList.some(s =>
+      topic.criteria.departments.some(d => s.dept.toLowerCase().includes(d.toLowerCase().split(' ')[0]))
+    );
+
+    const teamSkills = new Set(teamList.flatMap(s => s.skills.map(sk => sk.toLowerCase())));
+    const reqSkills = topic.criteria.requiredSkills || [];
+    const matchedSkills = reqSkills.filter(req => teamSkills.has(req.toLowerCase()));
+    const missingSkills = reqSkills.filter(req => !teamSkills.has(req.toLowerCase()));
+
+    const skillScore = reqSkills.length === 0 ? 50 : Math.round((matchedSkills.length / reqSkills.length) * 50);
+    const deptScore = deptMatch ? 25 : 5;
+    const gpaScore = gpaMatch ? 25 : 10;
+
+    return {
+      score: Math.min(100, skillScore + deptScore + gpaScore),
+      avgGpa,
+      deptMatch,
+      gpaMatch,
+      matchedSkills,
+      missingSkills
+    };
+  }
+
+  // ROL DEĞİŞTİRME
+  function switchRole(role, userId = null, targetTab = null) {
+    auth = { role, userId };
+    if (role === 'admin') {
+      activeTab = targetTab || 'admin-approvals';
+    } else if (role === 'academic') {
+      const ac = getAcademic(userId);
+      auth.userId = ac.id;
+      activeTab = targetTab || 'acad-topics';
+    } else if (role === 'company') {
+      const comp = getCompany(userId);
+      auth.userId = comp.id;
+      const myTopics = topics.filter(t => t.companyId === comp.id);
+      if (!myTopics.some(t => t.id === compSelectedTopicId)) {
+        compSelectedTopicId = myTopics[0]?.id || null;
+      }
+      activeTab = targetTab || 'comp-topics';
+    }
+    saveState();
+    closeAuthModal();
+    renderApp();
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    renderApp();
+  }
+
+  // ÜST BAR VE NAVİGASYON
+  function renderHeaderAndNav() {
+    const userDisp = document.getElementById('activeUserDisplay');
+    const banner = document.getElementById('roleContextBanner');
+    const nav = document.getElementById('dynamicNavBar');
+
+    const pendingCount = applications.filter(a => a.status === 'pending_admin').length;
+
+    if (auth.role === 'admin') {
+      userDisp.innerHTML = `<span class="role-tag role-admin">Teknokent Yönetici Paneli</span><strong>Sakarya Teknokent & TTO Koordinasyonu</strong>`;
+      banner.innerHTML = `
+        <span><strong>Teknokent Ön Onay Kapısı:</strong> Bir firma konusuna birden fazla grup başvurabilir; tüm başvurular firmaya iletilmeden önce onayınızdan geçer.</span>
+        <span>Bekleyen Ön Onay: <strong>${pendingCount} Grup Başvurusu</strong></span>
+      `;
+      nav.innerHTML = `
+        <button class="tab-btn ${activeTab === 'admin-approvals' ? 'active' : ''}" onclick="setTab('admin-approvals')">1. Başvuru Ön Onay & Moderasyon (${pendingCount} Bekleyen)</button>
+        <button class="tab-btn ${activeTab === 'admin-topics' ? 'active' : ''}" onclick="setTab('admin-topics')">2. Tüm 2209-B Konuları & Başvuru Sayıları (${topics.length})</button>
+        <button class="tab-btn ${activeTab === 'admin-academics' ? 'active' : ''}" onclick="setTab('admin-academics')">3. Akademisyenler & Öğrenci Ekipleri (${academics.length})</button>
+        <button class="tab-btn ${activeTab === 'admin-companies' ? 'active' : ''}" onclick="setTab('admin-companies')">4. Teknokent Firmaları (${companies.length})</button>
+      `;
+    } else if (auth.role === 'academic') {
+      const ac = getAcademic(auth.userId);
+      const myAppsCount = applications.filter(a => a.academicId === ac.id).length;
+      userDisp.innerHTML = `<span class="role-tag role-academic">Akademisyen & Ekip</span><strong>${escapeHtml(ac.name)}</strong> (${ac.students.length} Öğrenci)`;
+      banner.innerHTML = `
+        <span><strong>Akademisyen Görünümü:</strong> Aynı konuya farklı öğrenci gruplarınızla başvurabilir, başvurularınıza not ekleyebilir ve öğrenci ekibinizi güncelleyebilirsiniz.</span>
+        <span>Başvurularınız önce <strong>Sakarya Teknokent</strong> onayına, ardından ilgili firmaya iletilir.</span>
+      `;
+      nav.innerHTML = `
+        <button class="tab-btn ${activeTab === 'acad-topics' ? 'active' : ''}" onclick="setTab('acad-topics')">1. Firma 2209-B Konuları & Destek Taahhütleri (${topics.length})</button>
+        <button class="tab-btn ${activeTab === 'acad-apps' ? 'active' : ''}" onclick="setTab('acad-apps')">2. Grup Başvurularım & Notlar (${myAppsCount})</button>
+        <button class="tab-btn ${activeTab === 'acad-team' ? 'active' : ''}" onclick="setTab('acad-team')">3. Öğrenci Ekibim (Ekle / Çıkar) & Notlar (${ac.students.length})</button>
+      `;
+    } else if (auth.role === 'company') {
+      const comp = getCompany(auth.userId);
+      const myTopics = topics.filter(t => t.companyId === comp.id);
+      const approvedAppsCount = applications.filter(a =>
+        myTopics.some(t => t.id === a.topicId) && (a.status === 'approved_for_company' || a.status === 'matched_by_company')
+      ).length;
+
+      userDisp.innerHTML = `<span class="role-tag role-company">Teknokent Firması</span><strong>${escapeHtml(comp.name)}</strong>`;
+      banner.innerHTML = `
+        <span><strong>Firma Görünümü:</strong> Konularınıza başvuran ve <strong>Teknokent ön onayından geçmiş</strong> tüm öğrenci gruplarını ve akademisyen notlarını karşılaştırabilirsiniz.</span>
+        <span>Onaylı Grup Başvurusu: <strong>${approvedAppsCount} Grup</strong></span>
+      `;
+      nav.innerHTML = `
+        <button class="tab-btn ${activeTab === 'comp-topics' ? 'active' : ''}" onclick="setTab('comp-topics')">1. 2209-B Konularım & Başvuran Gruplar (${myTopics.length})</button>
+        <button class="tab-btn tab-highlight ${activeTab === 'comp-new-topic' ? 'active' : ''}" onclick="setTab('comp-new-topic')">2. + Yeni 2209-B Konusu & Destek Taahhüdü Ekle</button>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // 1. TEKNOKENT YÖNETİCİ PANELİ (ÖN ONAY KAPISI & MODERASYON)
+  // =========================================================================
+  function renderAdminViews() {
+    const main = document.getElementById('dynamicMain');
+
+    if (activeTab === 'admin-approvals') {
+      const pendingCount = applications.filter(a => a.status === 'pending_admin').length;
+      const approvedCount = applications.filter(a => a.status === 'approved_for_company').length;
+      const matchedCount = applications.filter(a => a.status === 'matched_by_company').length;
+
+      const filteredApps = adminAppFilter === 'all'
+        ? applications
+        : applications.filter(a => a.status === adminAppFilter);
+
+      main.innerHTML = `
+        <div class="grid-4">
+          <div class="kpi">
+            <div class="kpi-label">Teknokent Ön Onayı Bekleyen</div>
+            <div class="kpi-value" style="color:var(--amber);">${pendingCount} Grup</div>
+            <div class="kpi-foot">Onaylanmadan firmaya iletilmez</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Firmaya İletilen Başvuru</div>
+            <div class="kpi-value" style="color:var(--primary);">${approvedCount} Grup</div>
+            <div class="kpi-foot">Firma değerlendirmesinde</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Eşleşen 2209-B Grubu</div>
+            <div class="kpi-value" style="color:var(--emerald);">${matchedCount} Grup</div>
+            <div class="kpi-foot">Sanayi + Akademik danışman hazır</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Aktif Firma Konu Başlığı</div>
+            <div class="kpi-value">${topics.length} Konu</div>
+            <div class="kpi-foot">Çoklu grup başvurusuna açık</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-bar">
+            <button class="filter-chip ${adminAppFilter === 'pending_admin' ? 'active' : ''}" onclick="adminAppFilter='pending_admin'; renderAdminViews();">Onay Bekleyenler (${pendingCount})</button>
+            <button class="filter-chip ${adminAppFilter === 'approved_for_company' ? 'active' : ''}" onclick="adminAppFilter='approved_for_company'; renderAdminViews();">Firmaya İletilenler (${approvedCount})</button>
+            <button class="filter-chip ${adminAppFilter === 'matched_by_company' ? 'active' : ''}" onclick="adminAppFilter='matched_by_company'; renderAdminViews();">Eşleşenler (${matchedCount})</button>
+            <button class="filter-chip ${adminAppFilter === 'all' ? 'active' : ''}" onclick="adminAppFilter='all'; renderAdminViews();">Tümü (${applications.length})</button>
+          </div>
+          <button class="btn btn-outline" onclick="resetAllData()">Demo Verilerini Sıfırla</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2209-B Grup Başvuruları Ön İnceleme ve Teknokent Onay Kuyruğu</span>
+            <span class="pill pill-blue">Teknokent Moderasyon Katmanı</span>
+          </div>
+          <div class="card-sub">Aynı konuya birden fazla grup başvurabilir. Onayladığınız her grup başvurusu ilgili firmanın paneline iletilir.</div>
+
+          ${filteredApps.length === 0
+            ? `<p style="font-size:13px; color:var(--muted); padding:12px 0;">Bu filtrede görüntülenecek başvuru bulunmuyor.</p>`
+            : filteredApps.map(app => {
+                const topic = getTopic(app.topicId);
+                const comp = getCompany(topic.companyId);
+                const acad = getAcademic(app.academicId);
+                const team = getApplicationTeam(app);
+                const fit = evaluateTeamFit(team, topic);
+                const stInfo = getAppStatusInfo(app.status);
+                const totalAppsOnTopic = applications.filter(a => a.topicId === topic.id).length;
+                const cardCls = app.status === 'pending_admin' ? 'pending' : (app.status === 'matched_by_company' ? 'matched' : (app.status === 'rejected_by_admin' ? 'rejected' : 'approved'));
+
+                return `
+                  <div class="app-review-card ${cardCls}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                      <div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                          <span class="pill ${stInfo.cls}">${stInfo.text}</span>
+                          <span class="pill pill-purple">${escapeHtml(app.groupName || 'Proje Grubu')}</span>
+                          <span class="pill pill-green">Kriter Uyumu: %${fit.score}</span>
+                          <span style="font-size:11.5px; color:var(--muted);">Başvuru: ${escapeHtml(app.submittedAt)}</span>
+                        </div>
+                        <h4 style="font-size:15.5px; color:var(--navy); margin-top:8px;">Konu: ${escapeHtml(topic.title)}</h4>
+                        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">
+                          Hedef Firma: <strong>${escapeHtml(comp.name)}</strong> • Bu Konudaki Toplam Başvuru: <strong>${totalAppsOnTopic} Grup</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="two-col" style="margin-top:12px; gap:14px;">
+                      <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:12px;">
+                        <div style="font-size:12px; font-weight:700; color:var(--navy);">Akademik Danışman & Öğrenci Grubu (${team.length} Öğrenci • Ort. AGNO: ${fit.avgGpa})</div>
+                        <div style="font-size:12px; color:var(--primary-dark); font-weight:600; margin-top:2px;">${escapeHtml(acad.name)} (${escapeHtml(acad.department)})</div>
+                        ${team.map(st => `
+                          <div class="roster-item">
+                            <span><strong>${escapeHtml(st.name)}</strong> (${escapeHtml(st.dept)})</span>
+                            <span class="pill pill-blue">AGNO: ${st.gpa}</span>
+                          </div>
+                        `).join('')}
+                        <div style="font-size:12px; margin-top:8px; color:var(--text);">
+                          <strong>Grup Proje Yaklaşımı:</strong> "${escapeHtml(app.projectProposalNote)}"
+                        </div>
+
+                        ${(app.academicNotes && app.academicNotes.length > 0) ? `
+                          <div class="acad-notes-box">
+                            <strong style="color:var(--purple); font-size:11px; text-transform:uppercase;">Akademisyen Notları (${app.academicNotes.length}):</strong>
+                            ${app.academicNotes.map(n => `
+                              <div class="acad-note-item">
+                                <span>${escapeHtml(n.text)}</span>
+                                <span style="font-size:10.5px; color:var(--muted); white-space:nowrap;">${escapeHtml(n.createdAt)}</span>
+                              </div>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:12px;">
+                        <div style="font-size:12px; font-weight:700; color:var(--navy);">Firma Kriterleri & Taahhüt Edilen Destekler</div>
+                        <div style="font-size:12px; margin-top:4px;">
+                          <strong>Min. AGNO Şartı:</strong> ${topic.criteria.minGpa} (${fit.gpaMatch ? '✓ Sağlanıyor' : '⚠ Sınırda'}) • <strong>Ekip:</strong> ${escapeHtml(topic.criteria.teamSize)}
+                        </div>
+                        <div class="support-box">
+                          <div class="support-box-title">Firmanın Taahhüt Ettiği Destekler</div>
+                          <div class="support-chips">
+                            ${topic.supports.map(sp => `<span class="support-chip">✓ ${escapeHtml(sp)}</span>`).join('')}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    ${app.status === 'pending_admin' ? `
+                      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                        <label class="form-label">Teknokent Ön Değerlendirme Notu (Firmaya ve Akademisyene Görünür):</label>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+                          <input type="text" id="admin-note-${app.id}" class="form-input" style="flex:1; min-width:260px;" value="2209-B kriterleri ve öğrenci grubu yeterliliği Teknokent TTO tarafından onaylanarak firmaya iletildi." />
+                          <button class="btn btn-emerald" onclick="adminApproveApplication('${app.id}')">✓ Onayla ve Firmaya İlet</button>
+                          <button class="btn btn-rose" onclick="adminRejectApplication('${app.id}')">✕ Revizyon İste / Reddet</button>
+                        </div>
+                      </div>
+                    ` : `
+                      <div style="margin-top:12px; padding:10px 12px; background:#f8fafc; border-radius:8px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px;">
+                        <span><strong>Teknokent Notu (${escapeHtml(app.adminReviewedAt)}):</strong> ${escapeHtml(app.adminNote)}</span>
+                        ${app.status === 'approved_for_company' ? `<button class="btn btn-amber" onclick="compSelectedTopicId='${topic.id}'; switchRole('company', '${comp.id}', 'comp-topics');">Demo: Firma Gözünden İncele →</button>` : ''}
+                      </div>
+                    `}
+                  </div>
+                `;
+              }).join('')
+          }
+        </div>
+      `;
+    } else if (activeTab === 'admin-topics') {
+      main.innerHTML = `
+        <div class="toolbar">
+          <div>
+            <h3 style="font-size:16px; color:var(--navy);">Firmaların Yayınladığı Tüm 2209-B Bitirme Konuları (${topics.length})</h3>
+            <p style="font-size:12.5px; color:var(--muted);">Her konuya birden fazla grup başvurabilir.</p>
+          </div>
+        </div>
+        <div class="grid-cards">
+          ${topics.map(t => {
+            const comp = getCompany(t.companyId);
+            const appCount = applications.filter(a => a.topicId === t.id).length;
+            const matchedCnt = applications.filter(a => a.topicId === t.id && a.status === 'matched_by_company').length;
+            return `
+              <div class="entity-card ${comp.tier}">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="pill pill-blue">${escapeHtml(t.category)}</span>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                      <span class="pill pill-amber">${appCount} Grup Başvurdu</span>
+                      ${matchedCnt > 0 ? `<span class="pill pill-green">✓ ${matchedCnt} Eşleşme</span>` : ''}
+                    </div>
+                  </div>
+                  <h4 style="font-size:15px; color:var(--navy); margin-top:10px;">${escapeHtml(t.title)}</h4>
+                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">Firma: <strong>${escapeHtml(comp.name)}</strong></div>
+                  <p style="font-size:12.5px; color:var(--text); margin-top:8px;">${escapeHtml(t.summary)}</p>
+
+                  <div class="criteria-box">
+                    <div><strong>Kriterler:</strong> Min. ${t.criteria.minGpa} AGNO • ${escapeHtml(t.criteria.teamSize)}</div>
+                    <div class="tag-list">${t.criteria.requiredSkills.map(s => `<span class="tag-item">${escapeHtml(s)}</span>`).join('')}</div>
+                  </div>
+
+                  <div class="support-box">
+                    <div class="support-box-title">Taahhüt Edilen Firma Destekleri</div>
+                    <div class="support-chips">${t.supports.map(sp => `<span class="support-chip">✓ ${escapeHtml(sp)}</span>`).join('')}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else if (activeTab === 'admin-academics') {
+      main.innerHTML = `
+        <div class="grid-cards">
+          ${academics.map(ac => `
+            <div class="entity-card academic-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div style="display:flex; gap:12px; align-items:center;">
+                    <div class="avatar" style="background:var(--emerald-soft); color:var(--emerald);">${escapeHtml(ac.initials)}</div>
+                    <div>
+                      <h4 style="font-size:15px; color:var(--navy);">${escapeHtml(ac.name)}</h4>
+                      <div style="font-size:12px; color:var(--muted);">${escapeHtml(ac.department)}</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline" style="padding:4px 9px; font-size:11px;" onclick="switchRole('academic', '${ac.id}')">Hesabına Gir →</button>
+                </div>
+                <p style="font-size:12px; color:var(--text); margin-top:10px;"><strong>Uzmanlık:</strong> ${escapeHtml(ac.expertise)}</p>
+                <div style="margin-top:10px;">
+                  <div style="font-size:11.5px; font-weight:700; color:var(--muted);">PROJE ÖĞRENCİ EKİBİ (${ac.students.length} Öğrenci):</div>
+                  ${ac.students.map(st => `
+                    <div class="roster-item">
+                      <span><strong>${escapeHtml(st.name)}</strong> • ${escapeHtml(st.dept)}</span>
+                      <span class="pill pill-blue">${st.gpa} AGNO</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (activeTab === 'admin-companies') {
+      main.innerHTML = `
+        <div class="grid-cards">
+          ${companies.map(c => {
+            const cTopics = topics.filter(t => t.companyId === c.id);
+            return `
+              <div class="entity-card ${c.tier}">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span class="pill ${c.tier === 'founder' ? 'pill-amber' : 'pill-blue'}">${escapeHtml(c.tierLabel)}</span>
+                    <button class="btn btn-outline" style="padding:4px 9px; font-size:11px;" onclick="switchRole('company', '${c.id}')">Firma Paneli →</button>
+                  </div>
+                  <h4 style="font-size:15.5px; color:var(--navy); margin-top:10px;">${escapeHtml(c.name)}</h4>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">${escapeHtml(c.sector)} • ${escapeHtml(c.location)}</div>
+                  <div style="font-size:12px; margin-top:8px;"><strong>Sanayi Danışmanı:</strong> ${escapeHtml(c.industrialAdvisor)}</div>
+                  <div style="font-size:12px; margin-top:4px;"><strong>Açılan 2209-B Konusu:</strong> ${cTopics.length} Başlık</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+  }
+
+  function adminApproveApplication(appId) {
+    const app = applications.find(a => a.id === appId);
+    if (!app) return;
+    const noteEl = document.getElementById(`admin-note-${appId}`);
+    app.status = 'approved_for_company';
+    app.adminNote = noteEl ? noteEl.value.trim() : 'Teknokent ön onayı verildi.';
+    app.adminReviewedAt = formatNowTr();
+    saveState();
+    renderAdminViews();
+  }
+
+  function adminRejectApplication(appId) {
+    const app = applications.find(a => a.id === appId);
+    if (!app) return;
+    const noteEl = document.getElementById(`admin-note-${appId}`);
+    app.status = 'rejected_by_admin';
+    app.adminNote = noteEl && noteEl.value.trim()
+      ? noteEl.value.trim()
+      : 'Öğrenci ekip kriterleri veya 2209-B kapsamı için revizyon gerekiyor.';
+    app.adminReviewedAt = formatNowTr();
+    saveState();
+    renderAdminViews();
+  }
+
+  // =========================================================================
+  // 2. AKADEMİSYEN & ÖĞRENCİ EKİBİ GÖRÜNÜMÜ
+  // =========================================================================
+  function renderAcademicViews() {
+    const main = document.getElementById('dynamicMain');
+    const ac = getAcademic(auth.userId);
+
+    if (activeTab === 'acad-topics') {
+      const q = searchQuery.toLowerCase();
+      const filteredTopics = topics.filter(t => {
+        const comp = getCompany(t.companyId);
+        const matchesCat = acadCategoryFilter === 'all' ? true : (acadCategoryFilter === 'open' ? !t.isClosed : true);
+        const matchesQ = t.title.toLowerCase().includes(q) || comp.name.toLowerCase().includes(q) || t.supports.join(' ').toLowerCase().includes(q);
+        return matchesCat && matchesQ;
+      });
+
+      main.innerHTML = `
+        <div class="toolbar">
+          <div class="filter-bar">
+            <button class="filter-chip ${acadCategoryFilter === 'all' ? 'active' : ''}" onclick="acadCategoryFilter='all'; renderAcademicViews();">Tüm 2209-B Konuları (${topics.length})</button>
+            <button class="filter-chip ${acadCategoryFilter === 'open' ? 'active' : ''}" onclick="acadCategoryFilter='open'; renderAcademicViews();">Başvuruya Açık Konular</button>
+          </div>
+          <input type="text" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="Konu, firma veya destek (Lab, Ekipman...) ara..." oninput="searchQuery=this.value; renderAcademicViews();" />
+        </div>
+
+        <div class="grid-cards">
+          ${filteredTopics.map(t => {
+            const comp = getCompany(t.companyId);
+            const fit = evaluateTeamFit(ac.students, t);
+            const allAppsOnTopic = applications.filter(a => a.topicId === t.id);
+            const myAppsOnTopic = allAppsOnTopic.filter(a => a.academicId === ac.id);
+            const scoreColor = fit.score >= 75 ? 'var(--emerald)' : (fit.score >= 50 ? 'var(--amber)' : 'var(--rose)');
+
+            return `
+              <div class="entity-card">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="pill pill-blue">${escapeHtml(t.category)}</span>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <span class="pill pill-amber">${allAppsOnTopic.length} Grup Başvurdu</span>
+                      <span style="font-size:12.5px; font-weight:800; color:${scoreColor};">Uyum: %${fit.score}</span>
+                    </div>
+                  </div>
+
+                  <h4 style="font-size:15px; color:var(--navy); margin-top:10px;">${escapeHtml(t.title)}</h4>
+                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+                    Firma: <strong>${escapeHtml(comp.name)}</strong> • ${escapeHtml(comp.location)}
+                  </div>
+                  <p style="font-size:12.5px; color:var(--text); margin-top:8px;">${escapeHtml(t.summary)}</p>
+
+                  <div class="criteria-box">
+                    <div><strong>Aranan Öğrenci Kriterleri:</strong> Min. ${t.criteria.minGpa} AGNO • ${escapeHtml(t.criteria.teamSize)}</div>
+                    <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Bölümler: ${escapeHtml(t.criteria.departments.join(', '))}</div>
+                    <div class="tag-list">
+                      ${t.criteria.requiredSkills.map(sk => `<span class="tag-item">${escapeHtml(sk)}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <div class="support-box">
+                    <div class="support-box-title">Firmanın Proje Boyunca Taahhüt Ettiği Destekler</div>
+                    <div class="support-chips">
+                      ${t.supports.map(sp => `<span class="support-chip">✓ ${escapeHtml(sp)}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  ${myAppsOnTopic.length > 0 ? `
+                    <div style="margin-top:10px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:8px 10px; font-size:11.5px; color:var(--primary-dark);">
+                      <strong>Bu konuya mevcut başvurularınız (${myAppsOnTopic.length} Grup):</strong>
+                      ${myAppsOnTopic.map(ma => `<div>• ${escapeHtml(ma.groupName)} — <em>${getAppStatusInfo(ma.status).text}</em></div>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div>
+                  ${t.isClosed
+                    ? `<div class="pill pill-rose" style="width:100%; justify-content:center; padding:8px;">Firma Tarafından Yeni Başvurulara Kapatıldı</div>`
+                    : `<button class="btn btn-emerald" style="width:100%;" onclick="openApplyModal('${t.id}')">${myAppsOnTopic.length > 0 ? '+ Yeni Öğrenci Grubu ile Başvur' : 'Öğrenci Grubu Oluştur & Başvur'}</button>`
+                  }
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else if (activeTab === 'acad-apps') {
+      const myApps = applications.filter(a => a.academicId === ac.id);
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-title">2209-B Grup Başvurularım, Onay Süreci ve Akademisyen Notları (${myApps.length})</div>
+          <div class="card-sub">Her başvurunuza özel not ekleyebilirsiniz. Eklediğiniz notlar Teknokent ön onay panelinde ve onay sonrasında firmada görünür.</div>
+
+          ${myApps.length === 0
+            ? `<p style="font-size:13px; color:var(--muted);">Henüz bir firma konusuna başvurmadınız.</p>`
+            : myApps.map(app => {
+                const topic = getTopic(app.topicId);
+                const comp = getCompany(topic.companyId);
+                const team = getApplicationTeam(app);
+                const stInfo = getAppStatusInfo(app.status);
+                const notes = app.academicNotes || [];
+
+                const s2 = app.status === 'pending_admin' ? 'active' : (app.status === 'rejected_by_admin' ? 'rejected' : 'done');
+                const s3 = (app.status === 'approved_for_company' || app.status === 'matched_by_company') ? 'done' : '';
+                const s4 = app.status === 'matched_by_company' ? 'done' : (app.status === 'approved_for_company' ? 'active' : '');
+
+                return `
+                  <div class="app-review-card ${app.status === 'matched_by_company' ? 'matched' : ''}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                      <div>
+                        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:4px;">
+                          <span class="pill pill-purple">${escapeHtml(app.groupName || 'Proje Grubu')}</span>
+                          <span style="font-size:11.5px; color:var(--muted);">Başvuru: ${escapeHtml(app.submittedAt)}</span>
+                        </div>
+                        <h4 style="font-size:15.5px; color:var(--navy);">${escapeHtml(topic.title)}</h4>
+                        <div style="font-size:12px; color:var(--muted);">Firma: <strong>${escapeHtml(comp.name)}</strong></div>
+                      </div>
+                      <span class="pill ${stInfo.cls}">${stInfo.text}</span>
+                    </div>
+
+                    <div class="stepper">
+                      <div class="step-node done"><strong>1. Grup Başvurusu</strong><span>✓ Gönderildi</span></div>
+                      <div class="step-node ${s2}"><strong>2. Teknokent Ön Onayı</strong><span>${s2 === 'done' ? '✓ Onaylandı' : (s2 === 'rejected' ? '✕ Revizyon' : 'İnceleniyor')}</span></div>
+                      <div class="step-node ${s3}"><strong>3. Firmaya İletim</strong><span>${s3 === 'done' ? '✓ İletildi' : 'Ön Onay Bekliyor'}</span></div>
+                      <div class="step-node ${s4}"><strong>4. 2209-B Eşleşmesi</strong><span>${s4 === 'done' ? '✓ Eşleşti' : (s4 === 'active' ? 'Firma Kararı' : 'Bekleniyor')}</span></div>
+                    </div>
+
+                    <div style="font-size:12.5px; margin-top:8px;">
+                      <strong>Başvurudaki Öğrenci Grubu:</strong> ${team.map(s => `${escapeHtml(s.name)} (${s.gpa})`).join(', ')}
+                    </div>
+                    <div style="font-size:12px; margin-top:4px; color:var(--text);">
+                      <strong>Proje Yaklaşımı:</strong> "${escapeHtml(app.projectProposalNote)}"
+                    </div>
+
+                    <!-- AKADEMİSYEN BAŞVURU NOTLARI BÖLÜMÜ -->
+                    <div class="acad-notes-box">
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="color:var(--purple); font-size:11.5px;">Akademisyen Başvuru Notları (${notes.length})</strong>
+                        <span style="font-size:11px; color:var(--muted);">Teknokent & Firma tarafından görüntülenir</span>
+                      </div>
+
+                      ${notes.length === 0
+                        ? `<div style="font-size:11.5px; color:var(--muted); margin-top:4px;">Bu başvuru için henüz ek not girilmedi.</div>`
+                        : notes.map(n => `
+                            <div class="acad-note-item">
+                              <div>
+                                <div>${escapeHtml(n.text)}</div>
+                                <div style="font-size:10.5px; color:var(--muted); margin-top:2px;">${escapeHtml(n.createdAt)}</div>
+                              </div>
+                              <button class="btn btn-outline-rose btn-sm" onclick="academicDeleteAppNote('${app.id}', '${n.id}')">Sil</button>
+                            </div>
+                          `).join('')
+                      }
+
+                      <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                        <input type="text" id="new-app-note-${app.id}" class="form-input" style="flex:1; min-width:220px;" placeholder="Teknokent veya firmaya iletmek istediğiniz ek notu yazın..." />
+                        <button class="btn btn-purple btn-sm" onclick="academicAddAppNote('${app.id}')">+ Not Ekle</button>
+                      </div>
+                    </div>
+
+                    ${app.adminNote ? `
+                      <div style="background:var(--surface-alt); border-left:3px solid var(--primary); padding:9px 12px; border-radius:6px; font-size:12px; margin-top:8px;">
+                        <strong>Teknokent Değerlendirme Notu:</strong> ${escapeHtml(app.adminNote)}
+                      </div>
+                    ` : ''}
+
+                    ${app.companyNote ? `
+                      <div style="background:#ecfdf5; border-left:3px solid var(--emerald); padding:9px 12px; border-radius:6px; font-size:12px; margin-top:8px; color:#065f46;">
+                        <strong>Firma Eşleşme Notu:</strong> ${escapeHtml(app.companyNote)}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')
+          }
+        </div>
+      `;
+    } else if (activeTab === 'acad-team') {
+      const wNotes = ac.workspaceNotes || [];
+
+      main.innerHTML = `
+        <div class="two-col">
+          <!-- SOL SÜTUN: MEVCUT ÖĞRENCİ EKİBİ (EKLEME / ÇIKARMA) -->
+          <div class="card" style="border-top: 4px solid var(--emerald);">
+            <div class="card-title">
+              <span>Danışmanlığınızdaki Öğrenci Ekibi (${ac.students.length} Öğrenci)</span>
+              <span class="pill pill-green">${escapeHtml(ac.name)}</span>
+            </div>
+            <div class="card-sub">2209-B gruplarına dahil edeceğiniz öğrencileri yönetin. Mevcut ekibinizden öğrenci çıkarabilir veya sağdaki formdan yeni öğrenci ekleyebilirsiniz.</div>
+
+            ${ac.students.length === 0
+              ? `<p style="font-size:13px; color:var(--muted); padding:10px 0;">Ekibinizde kayıtlı öğrenci bulunmuyor. Sağdaki formdan yeni öğrenci ekleyebilirsiniz.</p>`
+              : ac.students.map(st => `
+                  <div class="roster-item" style="padding:12px; margin-bottom:8px; align-items:flex-start;">
+                    <div style="flex:1;">
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <strong style="font-size:13.5px; color:var(--navy);">${escapeHtml(st.name)}</strong>
+                        <span class="pill pill-blue">AGNO: ${st.gpa}</span>
+                      </div>
+                      <div style="font-size:12px; color:var(--muted); margin-top:2px;">${escapeHtml(st.dept)}</div>
+                      <div class="tag-list" style="margin-top:6px;">
+                        ${st.skills.map(sk => `<span class="tag-item">${escapeHtml(sk)}</span>`).join('')}
+                      </div>
+                    </div>
+                    <button class="btn btn-outline-rose btn-sm" onclick="academicRemoveStudent('${st.id}')">Ekibimden Çıkar</button>
+                  </div>
+                `).join('')
+            }
+          </div>
+
+          <!-- SAĞ SÜTUN: YENİ ÖĞRENCİ EKLEME + AKADEMİSYEN EKİP NOTLARI -->
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="card">
+              <div class="card-title">+ Ekibime Yeni Öğrenci Ekle</div>
+              <div class="card-sub">Farklı proje grupları oluşturmak için danışmanlığınızdaki öğrencileri listeye ekleyin.</div>
+              <form onsubmit="academicAddStudent(event)">
+                <div class="form-group">
+                  <label class="form-label">Öğrenci Adı Soyadı *</label>
+                  <input type="text" id="newAcadStuName" class="form-input" placeholder="Örn: Emre Can Kaya" required />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Bölüm & Sınıf *</label>
+                    <input type="text" id="newAcadStuDept" class="form-input" placeholder="Örn: İnşaat Müh. • 4. Sınıf" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">AGNO (4.00 Üzerinden) *</label>
+                    <input type="number" step="0.01" min="2.00" max="4.00" id="newAcadStuGpa" class="form-input" value="3.15" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Teknik Yetkinlikler (Virgülle Ayırın) *</label>
+                  <input type="text" id="newAcadStuSkills" class="form-input" placeholder="Örn: Python, AutoCAD, Veri Analizi" required />
+                </div>
+                <button type="submit" class="btn btn-emerald" style="width:100%;">+ Öğrenciyi Ekibime Kaydet</button>
+              </form>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--purple);">
+              <div class="card-title">
+                <span>Akademisyen Ekip & Çalışma Notları (${wNotes.length})</span>
+                <span class="pill pill-purple">Kişisel Çalışma Alanı</span>
+              </div>
+              <div class="card-sub">2209-B gruplarınızın görev dağılımı, toplantı tarihleri ve başvuru hazırlık notlarını kaydedin.</div>
+
+              <form onsubmit="academicAddWorkspaceNote(event)" style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                <input type="text" id="newAcadWorkspaceNote" class="form-input" style="flex:1; min-width:220px;" placeholder="Yeni ekip veya proje hazırlık notu ekleyin..." required />
+                <button type="submit" class="btn btn-purple">+ Not Kaydet</button>
+              </form>
+
+              ${wNotes.length === 0
+                ? `<p style="font-size:12.5px; color:var(--muted);">Henüz ekip çalışma notu eklenmedi.</p>`
+                : wNotes.map(n => `
+                    <div class="acad-note-item" style="background:var(--surface-alt); border:1px solid var(--border); border-left:3px solid var(--purple);">
+                      <div>
+                        <div>${escapeHtml(n.text)}</div>
+                        <div style="font-size:10.5px; color:var(--muted); margin-top:2px;">${escapeHtml(n.createdAt)}</div>
+                      </div>
+                      <button class="btn btn-outline-rose btn-sm" onclick="academicDeleteWorkspaceNote('${n.id}')">Sil</button>
+                    </div>
+                  `).join('')
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function academicAddStudent(e) {
+    e.preventDefault();
+    const ac = getAcademic(auth.userId);
+    const name = document.getElementById('newAcadStuName').value.trim();
+    const dept = document.getElementById('newAcadStuDept').value.trim();
+    const gpa = Number(document.getElementById('newAcadStuGpa').value) || 3.0;
+    const skills = document.getElementById('newAcadStuSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+
+    ac.students.push({
+      id: 'st-' + Date.now(),
+      name,
+      dept,
+      gpa,
+      skills
+    });
+    saveState();
+    renderHeaderAndNav();
+    renderAcademicViews();
+  }
+
+  function academicRemoveStudent(studentId) {
+    const ac = getAcademic(auth.userId);
+    const stu = ac.students.find(s => s.id === studentId);
+    if (!stu) return;
+    if (!confirm(`"${stu.name}" adlı öğrenciyi mevcut ekibinizden çıkarmak istediğinize emin misiniz?\n(Geçmişte gönderilmiş başvurulardaki ekip kaydı korunacaktır.)`)) {
+      return;
+    }
+    ac.students = ac.students.filter(s => s.id !== studentId);
+    saveState();
+    renderHeaderAndNav();
+    renderAcademicViews();
+  }
+
+  function academicAddWorkspaceNote(e) {
+    e.preventDefault();
+    const ac = getAcademic(auth.userId);
+    const input = document.getElementById('newAcadWorkspaceNote');
+    const text = input.value.trim();
+    if (!text) return;
+    if (!Array.isArray(ac.workspaceNotes)) ac.workspaceNotes = [];
+    ac.workspaceNotes.unshift({
+      id: 'wn-' + Date.now(),
+      text,
+      createdAt: formatNowTr()
+    });
+    saveState();
+    renderAcademicViews();
+  }
+
+  function academicDeleteWorkspaceNote(noteId) {
+    const ac = getAcademic(auth.userId);
+    ac.workspaceNotes = (ac.workspaceNotes || []).filter(n => n.id !== noteId);
+    saveState();
+    renderAcademicViews();
+  }
+
+  function academicAddAppNote(appId) {
+    const app = applications.find(a => a.id === appId);
+    if (!app) return;
+    const input = document.getElementById(`new-app-note-${appId}`);
+    const text = input ? input.value.trim() : '';
+    if (!text) return;
+    if (!Array.isArray(app.academicNotes)) app.academicNotes = [];
+    app.academicNotes.push({
+      id: 'an-' + Date.now(),
+      text,
+      createdAt: formatNowTr()
+    });
+    saveState();
+    renderAcademicViews();
+  }
+
+  function academicDeleteAppNote(appId, noteId) {
+    const app = applications.find(a => a.id === appId);
+    if (!app) return;
+    app.academicNotes = (app.academicNotes || []).filter(n => n.id !== noteId);
+    saveState();
+    renderAcademicViews();
+  }
+
+  function openApplyModal(topicId) {
+    modalTopicId = topicId;
+    const topic = getTopic(topicId);
+    const comp = getCompany(topic.companyId);
+    const ac = getAcademic(auth.userId);
+    const myExistingCount = applications.filter(a => a.topicId === topic.id && a.academicId === ac.id).length;
+    const defaultGroupName = `Proje Grubu #${myExistingCount + 1} (${ac.initials})`;
+
+    if (ac.students.length === 0) {
+      document.getElementById('applyModalBody').innerHTML = `
+        <div style="background:var(--rose-soft); border:1px solid #fecdd3; border-radius:10px; padding:14px; margin:12px 0; font-size:13px; color:var(--rose);">
+          <strong>Ekibinizde Kayıtlı Öğrenci Bulunmuyor:</strong> Başvuru oluşturabilmek için önce ekibinize en az bir öğrenci eklemelisiniz.
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-outline" onclick="closeApplyModal()">Kapat</button>
+          <button class="btn btn-emerald" onclick="closeApplyModal(); setTab('acad-team');">Öğrenci Ekibime Git →</button>
+        </div>
+      `;
+      document.getElementById('applyModal').classList.add('open');
+      return;
+    }
+
+    document.getElementById('applyModalBody').innerHTML = `
+      <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px; margin:10px 0; font-size:12.5px;">
+        <div><strong>Proje Konusu:</strong> ${escapeHtml(topic.title)}</div>
+        <div><strong>Firma:</strong> ${escapeHtml(comp.name)} (${escapeHtml(comp.industrialAdvisor)})</div>
+        <div style="margin-top:4px;"><strong>Akademik Danışman:</strong> ${escapeHtml(ac.name)} (${escapeHtml(ac.department)})</div>
+      </div>
+
+      <form onsubmit="submitAcademicApplication(event)">
+        <div class="form-group">
+          <label class="form-label">Başvuran Proje Grubu Adı / Etiketi *</label>
+          <input type="text" id="applyGroupName" class="form-input" value="${escapeHtml(defaultGroupName)}" placeholder="Örn: Grup B - Yapı Analiz Ekibi" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bu Grupta Yer Alacak Öğrencileri Seçin (2209-B Proje Grubu):</label>
+          <div style="display:flex; flex-direction:column; gap:8px; background:var(--surface-alt); padding:10px; border-radius:9px; border:1px solid var(--border);">
+            ${ac.students.map((st, idx) => `
+              <label class="checkbox-inline">
+                <input type="checkbox" name="applyStuIds" value="${st.id}" ${idx < 3 ? 'checked' : ''} />
+                <span><strong>${escapeHtml(st.name)}</strong> — ${escapeHtml(st.dept)} (AGNO: ${st.gpa} • ${escapeHtml(st.skills.join(', '))})</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Proje Yöntemi ve Çözüm Yaklaşımı Özeti *</label>
+          <textarea id="applyProposalNote" class="form-textarea" rows="3" placeholder="Bu grubun bitirme konusunu hangi yöntemlerle ve nasıl çözeceğini kısaca açıklayın..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Akademisyen Notu (İsteğe Bağlı — Teknokent ve Firmaya İletilir)</label>
+          <input type="text" id="applyInitialAcadNote" class="form-input" placeholder="Örn: Ekip haftada 2 gün Teknokent laboratuvarında çalışabilir..." />
+        </div>
+
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px; font-size:12px; color:#78350f; margin-bottom:14px;">
+          <strong>Bilgi:</strong> Aynı konuya farklı öğrenci gruplarınızla ayrı başvurular gönderebilirsiniz. Her başvuru önce <strong>Sakarya Teknokent</strong> ön onayına düşer.
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeApplyModal()">Vazgeç</button>
+          <button type="submit" class="btn btn-emerald">Grubu Teknokent Ön Onayına Gönder</button>
+        </div>
+      </form>
+    `;
+    document.getElementById('applyModal').classList.add('open');
+  }
+
+  function closeApplyModal() {
+    document.getElementById('applyModal').classList.remove('open');
+  }
+
+  function submitAcademicApplication(e) {
+    e.preventDefault();
+    const ac = getAcademic(auth.userId);
+    const checkedIds = Array.from(document.querySelectorAll('input[name="applyStuIds"]:checked')).map(el => el.value);
+    if (checkedIds.length === 0) {
+      alert('Lütfen projeye en az bir öğrenci seçin.');
+      return;
+    }
+
+    const groupName = document.getElementById('applyGroupName').value.trim() || 'Proje Grubu';
+    const note = document.getElementById('applyProposalNote').value.trim();
+    const initialAcadNote = document.getElementById('applyInitialAcadNote').value.trim();
+    const teamSnapshot = JSON.parse(JSON.stringify(ac.students.filter(s => checkedIds.includes(s.id))));
+
+    const academicNotes = initialAcadNote
+      ? [{ id: 'an-' + Date.now(), text: initialAcadNote, createdAt: formatNowTr() }]
+      : [];
+
+    applications.unshift({
+      id: 'app-' + Date.now(),
+      topicId: modalTopicId,
+      academicId: auth.userId,
+      groupName,
+      selectedStudentIds: checkedIds,
+      teamSnapshot,
+      projectProposalNote: note,
+      academicNotes,
+      submittedAt: formatNowTr(),
+      status: 'pending_admin',
+      adminNote: '',
+      adminReviewedAt: '',
+      companyNote: ''
+    });
+
+    saveState();
+    closeApplyModal();
+    setTab('acad-apps');
+  }
+
+  // =========================================================================
+  // 3. FİRMA GÖRÜNÜMÜ (YALNIZCA KENDİ KONULARI + TEKNOKENT ONAYLI GRUPLAR)
+  // =========================================================================
+  function renderCompanyViews() {
+    const main = document.getElementById('dynamicMain');
+    const comp = getCompany(auth.userId);
+    const myTopics = topics.filter(t => t.companyId === comp.id);
+
+    if (activeTab === 'comp-topics') {
+      if (!myTopics.some(t => t.id === compSelectedTopicId)) {
+        compSelectedTopicId = myTopics[0]?.id || null;
+      }
+      const activeTopic = myTopics.find(t => t.id === compSelectedTopicId) || null;
+
+      let rightHtml = '';
+      if (!activeTopic) {
+        rightHtml = `
+          <div class="card">
+            <div class="card-title">Henüz 2209-B Konusu Yayınlamadınız</div>
+            <p class="card-sub">Üst sekmeden firmanıza ait ilk bitirme/araştırma konusunu ve sağlayacağınız altyapı desteklerini yayınlayabilirsiniz.</p>
+          </div>
+        `;
+      } else {
+        const approvedApps = applications.filter(a =>
+          a.topicId === activeTopic.id && (a.status === 'approved_for_company' || a.status === 'matched_by_company')
+        );
+        const hiddenPendingCount = applications.filter(a =>
+          a.topicId === activeTopic.id && a.status === 'pending_admin'
+        ).length;
+
+        rightHtml = `
+          <div class="card">
+            <div class="card-title">
+              <span>${escapeHtml(activeTopic.title)}</span>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="pill pill-green">${approvedApps.length} Teknokent Onaylı Grup</span>
+                <button class="btn btn-outline btn-sm" onclick="companyToggleTopicClosed('${activeTopic.id}')">
+                  ${activeTopic.isClosed ? '🔒 Başvuruya Kapalı (Tekrar Aç)' : '🔓 Yeni Başvurulara Açık (Kapat)'}
+                </button>
+              </div>
+            </div>
+            <div class="card-sub">${escapeHtml(activeTopic.summary)}</div>
+
+            <div class="support-box" style="margin-bottom:16px;">
+              <div class="support-box-title">Firmanızın Bu Proje İçin Taahhüt Ettiği Destekler</div>
+              <div class="support-chips">
+                ${activeTopic.supports.map(sp => `<span class="support-chip">✓ ${escapeHtml(sp)}</span>`).join('')}
+              </div>
+            </div>
+
+            ${hiddenPendingCount > 0 ? `
+              <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:9px; padding:10px 12px; font-size:12px; color:#78350f; margin-bottom:14px;">
+                <strong>Bilgi:</strong> Bu konuya yapılmış <strong>${hiddenPendingCount} yeni grup başvurusu</strong> şu anda <strong>Sakarya Teknokent Yönetici Paneli</strong> ön incelemesindedir. Uygunluk onayı verildikten sonra ekranınıza düşecektir.
+              </div>
+            ` : ''}
+
+            <h4 style="font-size:14px; color:var(--navy); margin-bottom:10px;">Teknokent Ön Onaylı Başvuran Gruplar (${approvedApps.length} Grup)</h4>
+
+            ${approvedApps.length === 0
+              ? `<p style="font-size:13px; color:var(--muted);">Bu konu için Teknokent tarafından onaylanıp firmanıza iletilmiş grup başvurusu henüz bulunmuyor.</p>`
+              : approvedApps.map(app => {
+                  const acad = getAcademic(app.academicId);
+                  const team = getApplicationTeam(app);
+                  const fit = evaluateTeamFit(team, activeTopic);
+                  const isMatched = app.status === 'matched_by_company';
+
+                  return `
+                    <div class="app-review-card ${isMatched ? 'matched' : 'approved'}">
+                      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                        <div>
+                          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <span class="pill ${isMatched ? 'pill-green' : 'pill-blue'}">${isMatched ? '✓ Eşleşen Proje Grubu' : 'Teknokent Ön Onaylı'}</span>
+                            <span class="pill pill-purple">${escapeHtml(app.groupName || 'Proje Grubu')}</span>
+                            <span class="pill pill-green">Kriter Uyumu: %${fit.score}</span>
+                          </div>
+                          <h4 style="font-size:15px; color:var(--navy); margin-top:6px;">${escapeHtml(acad.name)}</h4>
+                          <div style="font-size:12px; color:var(--muted);">${escapeHtml(acad.department)} • ${escapeHtml(acad.expertise)}</div>
+                        </div>
+                      </div>
+
+                      <div style="margin-top:10px;">
+                        <div style="font-size:11.5px; font-weight:700; color:var(--muted);">GRUPTAKİ ÖĞRENCİLER (Ortalama AGNO: ${fit.avgGpa}):</div>
+                        ${team.map(st => `
+                          <div class="roster-item">
+                            <span><strong>${escapeHtml(st.name)}</strong> (${escapeHtml(st.dept)}) • ${escapeHtml(st.skills.join(', '))}</span>
+                            <span class="pill pill-blue">AGNO: ${st.gpa}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+
+                      <div style="font-size:12.5px; margin-top:10px; background:var(--surface-alt); padding:10px; border-radius:8px;">
+                        <div><strong>Grup Proje Yaklaşımı:</strong> "${escapeHtml(app.projectProposalNote)}"</div>
+                        <div style="color:var(--primary-dark); margin-top:4px; font-size:12px;"><strong>Teknokent Ön Onay Notu:</strong> ${escapeHtml(app.adminNote)}</div>
+                      </div>
+
+                      ${(app.academicNotes && app.academicNotes.length > 0) ? `
+                        <div class="acad-notes-box">
+                          <strong style="color:var(--purple); font-size:11px; text-transform:uppercase;">Akademik Danışman Notları:</strong>
+                          ${app.academicNotes.map(n => `
+                            <div class="acad-note-item">
+                              <span>${escapeHtml(n.text)}</span>
+                              <span style="font-size:10.5px; color:var(--muted); white-space:nowrap;">${escapeHtml(n.createdAt)}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+
+                      ${isMatched
+                        ? `<div style="margin-top:10px; font-size:12.5px; font-weight:700; color:var(--emerald);">✓ Bu grupla 2209-B başvurusu için eşleştiniz. Sanayi Danışmanı: ${escapeHtml(comp.industrialAdvisor)}</div>`
+                        : `<div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                            <input type="text" id="comp-note-${app.id}" class="form-input" style="flex:1; min-width:220px;" value="Grup profili uygun görüldü; taahhüt edilen laboratuvar ve sanayi danışmanlığı desteğiyle 2209-B başvurusuna onay verildi." />
+                            <button class="btn btn-emerald" onclick="companyMatchApplication('${app.id}')">✓ Bu Grupla Eşleş ve 2209-B Sürecini Başlat</button>
+                          </div>`
+                      }
+                    </div>
+                  `;
+                }).join('')
+            }
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <div class="split-layout">
+          <div class="card" style="border-top: 4px solid var(--amber);">
+            <div class="card-title">Firmanızın 2209-B Konuları (${myTopics.length})</div>
+            <div class="card-sub">Onaylı grupları incelemek ve destek taahhütlerini yönetmek için bir konu seçin:</div>
+
+            ${myTopics.map(t => {
+              const approvedCnt = applications.filter(a => a.topicId === t.id && (a.status === 'approved_for_company' || a.status === 'matched_by_company')).length;
+              const matchedCnt = applications.filter(a => a.topicId === t.id && a.status === 'matched_by_company').length;
+              return `
+                <div class="topic-select-card ${t.id === compSelectedTopicId ? 'selected' : ''}" onclick="compSelectedTopicId='${t.id}'; renderCompanyViews();">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="pill pill-blue">${escapeHtml(t.category)}</span>
+                    <div style="display:flex; gap:5px;">
+                      <span class="pill pill-amber">${approvedCnt} Onaylı Grup</span>
+                      ${matchedCnt > 0 ? `<span class="pill pill-green">✓ ${matchedCnt} Eşleşti</span>` : ''}
+                    </div>
+                  </div>
+                  <h4 style="font-size:14px; color:var(--navy); margin-top:7px;">${escapeHtml(t.title)}</h4>
+                  <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">${t.supports.length} Altyapı/Mentörlük Desteği Taahhüt Edildi</div>
+                </div>
+              `;
+            }).join('')}
+
+            <button class="btn btn-emerald" style="width:100%; margin-top:6px;" onclick="setTab('comp-new-topic')">+ Yeni 2209-B Konusu Yayınla</button>
+          </div>
+
+          <div>${rightHtml}</div>
+        </div>
+      `;
+    } else if (activeTab === 'comp-new-topic') {
+      main.innerHTML = `
+        <div class="card" style="max-width:860px; margin:0 auto; border-top: 4px solid var(--emerald);">
+          <div class="card-title">+ Yeni TÜBİTAK 2209-B Bitirme / Araştırma Konusu & Destek Taahhüdü</div>
+          <div class="card-sub">Yayınladığınız konu SAÜ akademisyenlerinin ekranında listelenir; başvurular Teknokent ön onayından geçtikten sonra size iletilir.</div>
+
+          <form onsubmit="companyCreateTopic(event)">
+            <div class="form-group">
+              <label class="form-label">2209-B Proje / Bitirme Konusu Başlığı *</label>
+              <input type="text" id="newTopTitle" class="form-input" placeholder="Örn: Şantiye İlerleme Takibi İçin Görüntü İşleme Tabanlı Otomasyon Sistemi" required />
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label">Proje Alanı / Kategori *</label>
+                <input type="text" id="newTopCat" class="form-input" placeholder="Örn: Yapı & Yapay Zeka" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Minimum Öğrenci AGNO *</label>
+                <input type="number" step="0.05" min="2.00" max="4.00" id="newTopGpa" class="form-input" value="2.80" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hedef Ekip Büyüklüğü</label>
+                <select id="newTopTeamSize" class="form-select">
+                  <option value="2–3 Öğrenci" selected>2–3 Öğrenci</option>
+                  <option value="1–2 Öğrenci">1–2 Öğrenci</option>
+                  <option value="3–4 Öğrenci">3–4 Öğrenci</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Proje Kapsamı ve Beklenen Çıktılar *</label>
+              <textarea id="newTopSummary" class="form-textarea" rows="3" placeholder="Öğrenci ekibi ve akademik danışmandan beklenen Ar-Ge çıktısını özetleyin..." required></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Tercih Edilen Bölümler (Virgülle) *</label>
+                <input type="text" id="newTopDepts" class="form-input" value="İnşaat Mühendisliği, Bilgisayar Mühendisliği" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Aranan Teknik Yetkinlikler (Virgülle) *</label>
+                <input type="text" id="newTopSkills" class="form-input" value="Python, AutoCAD, Veri Analizi" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Firma Olarak Proje Boyunca Taahhüt Ettiğiniz Destekler *</label>
+              <div class="checkbox-grid">
+                ${SUPPORT_OPTIONS.map(sp => `
+                  <label class="checkbox-inline">
+                    <input type="checkbox" name="newTopSupports" value="${escapeHtml(sp)}" checked />
+                    <span>${escapeHtml(sp)}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div style="margin-top:8px;">
+                <input type="text" id="newTopCustomSupport" class="form-input" placeholder="Varsa ek özel taahhüt yazın (Örn: 3D Yazıcı ve Prototip Atölyesi Erişimi)..." />
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+              <button type="button" class="btn btn-outline" onclick="setTab('comp-topics')">İptal</button>
+              <button type="submit" class="btn btn-emerald">2209-B Konusunu ve Taahhütleri Yayınla</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+  }
+
+  function companyCreateTopic(e) {
+    e.preventDefault();
+    const title = document.getElementById('newTopTitle').value.trim();
+    const category = document.getElementById('newTopCat').value.trim();
+    const minGpa = Number(document.getElementById('newTopGpa').value) || 2.75;
+    const teamSize = document.getElementById('newTopTeamSize').value;
+    const summary = document.getElementById('newTopSummary').value.trim();
+    const departments = document.getElementById('newTopDepts').value.split(',').map(s => s.trim()).filter(Boolean);
+    const requiredSkills = document.getElementById('newTopSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+
+    const supports = Array.from(document.querySelectorAll('input[name="newTopSupports"]:checked')).map(el => el.value);
+    const customSup = document.getElementById('newTopCustomSupport').value.trim();
+    if (customSup) supports.push(customSup);
+    if (supports.length === 0) supports.push('Sanayi Danışmanı Mentörlüğü');
+
+    const newId = 'top-' + Date.now();
+    topics.unshift({
+      id: newId,
+      companyId: auth.userId,
+      title,
+      category,
+      summary,
+      criteria: {
+        departments,
+        minGpa,
+        teamSize,
+        requiredSkills
+      },
+      supports,
+      isClosed: false
+    });
+
+    compSelectedTopicId = newId;
+    saveState();
+    setTab('comp-topics');
+  }
+
+  function companyMatchApplication(appId) {
+    const app = applications.find(a => a.id === appId);
+    if (!app) return;
+    const noteEl = document.getElementById(`comp-note-${appId}`);
+
+    app.status = 'matched_by_company';
+    app.companyNote = noteEl ? noteEl.value.trim() : '2209-B projesi için eşleşme onaylandı.';
+
+    saveState();
+    renderCompanyViews();
+  }
+
+  function companyToggleTopicClosed(topicId) {
+    const topic = getTopic(topicId);
+    if (!topic) return;
+    topic.isClosed = !topic.isClosed;
+    saveState();
+    renderCompanyViews();
+  }
+
+  // =========================================================================
+  // ÜYELİK GİRİŞİ MODALI
+  // =========================================================================
+  function openAuthModal() {
+    const body = document.getElementById('authModalBody');
+    body.innerHTML = `
+      <div class="role-login-card ${auth.role === 'admin' ? 'active-role-card' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <span class="pill pill-blue">Ön Onay & Koordinasyon Makamı</span>
+            <h4 style="font-size:15px; color:var(--navy); margin-top:5px;">Sakarya Teknokent Yönetici Paneli</h4>
+            <p style="font-size:12px; color:var(--muted);">Akademisyen ve öğrenci gruplarının başvurularını firmaya iletilmeden önce inceler ve onaylar.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchRole('admin')">Yönetici Olarak Gir</button>
+        </div>
+      </div>
+
+      <div class="role-login-card ${auth.role === 'academic' ? 'active-role-card' : ''}">
+        <span class="pill pill-green">Akademisyen & Öğrenci Ekibi</span>
+        <h4 style="font-size:15px; color:var(--navy); margin-top:5px;">Akademik Danışman Hesabı ile Giriş Yap</h4>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Farklı öğrenci gruplarınızla firma konularına başvurun, not ekleyin ve öğrenci ekibinizi yönetin.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="authAcadSelect" class="form-select" style="flex:1; min-width:220px;">
+            ${academics.map(a => `<option value="${a.id}" ${auth.role === 'academic' && auth.userId === a.id ? 'selected' : ''}>${escapeHtml(a.name)} — ${escapeHtml(a.department)} (${a.students.length} Öğrenci)</option>`).join('')}
+          </select>
+          <button class="btn btn-emerald" onclick="switchRole('academic', document.getElementById('authAcadSelect').value)">Akademisyen Girişi</button>
+        </div>
+      </div>
+
+      <div class="role-login-card ${auth.role === 'company' ? 'active-role-card' : ''}">
+        <span class="pill pill-amber">Teknokent Firması</span>
+        <h4 style="font-size:15px; color:var(--navy); margin-top:5px;">Firma Hesabı ile Giriş Yap</h4>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">2209-B bitirme konularınızı ve altyapı desteklerinizi yayınlayın; Teknokent onaylı grupları seçin.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="authCompSelect" class="form-select" style="flex:1; min-width:220px;">
+            ${companies.map(c => `<option value="${c.id}" ${auth.role === 'company' && auth.userId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+          </select>
+          <button class="btn btn-amber" onclick="switchRole('company', document.getElementById('authCompSelect').value)">Firma Girişi</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('authModal').classList.add('open');
+  }
+
+  function closeAuthModal() {
+    document.getElementById('authModal').classList.remove('open');
+  }
+
+  function renderApp() {
+    renderHeaderAndNav();
+    if (auth.role === 'admin') renderAdminViews();
+    else if (auth.role === 'academic') renderAcademicViews();
+    else if (auth.role === 'company') renderCompanyViews();
+  }
+
+  renderApp();
+</script>
+</body>
+</html>
